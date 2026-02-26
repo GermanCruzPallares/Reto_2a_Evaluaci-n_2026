@@ -128,7 +128,19 @@ function ejecutarFotograma() {
         contexto.font = `800 ${45 * amplitudActual}px 'Nunito'`;
         contexto.textAlign = 'center';
         contexto.textBaseline = 'middle';
-        contexto.fillText('$', centroX, basePuntoY + 3);
+        contexto.fillText('S', centroX, basePuntoY + 3);
+        
+        // Dibujar dos líneas verticales para que atraviesen la 'S' y formen el símbolo del dólar doble
+        contexto.lineWidth = 4 * amplitudActual;
+        contexto.strokeStyle = `rgba(180, 130, 0, ${amplitudActual})`;
+        contexto.beginPath();
+        // Línea izquierda
+        contexto.moveTo(centroX - 5 * amplitudActual, basePuntoY - 23 * amplitudActual);
+        contexto.lineTo(centroX - 5 * amplitudActual, basePuntoY + 26 * amplitudActual);
+        // Línea derecha
+        contexto.moveTo(centroX + 5 * amplitudActual, basePuntoY - 23 * amplitudActual);
+        contexto.lineTo(centroX + 5 * amplitudActual, basePuntoY + 26 * amplitudActual);
+        contexto.stroke();
         
         // Brillo como estrellita giratoria en la esquina superior izquierda de la moneda
         contexto.fillStyle = `rgba(255, 255, 255, ${amplitudActual})`;

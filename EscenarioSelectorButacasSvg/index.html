@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cine — Selector</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="teatro">
+
+  <div class="pantalla-carga" id="overlay">
+    <div class="pantalla-carga__spinner"></div>
+    <div class="pantalla-carga__texto">
+      Cargando entradas<span class="pantalla-carga__punto">.</span><span class="pantalla-carga__punto">.</span><span class="pantalla-carga__punto">.</span>
+    </div>
+  </div>
+
+  <div class="teatro__pantalla">PANTALLA</div>
+  <div class="teatro__sala" id="hall"></div>
+
+  <div class="teatro__panel-inferior">
+    <div class="teatro__info" id="info">Selecciona tus butacas</div>
+    <button class="teatro__boton-comprar" id="btnBuy" onclick="handleBuy()">Comprar entradas</button>
+  </div>
+
+  <div class="leyenda">
+    <div class="leyenda__item">
+      <svg class="leyenda__muestra" viewBox="0 0 28 30"><path fill="#b0b0b0" d="M2,18 L2,9 Q2,1 14,1 Q26,1 26,9 L26,18 Z"/><rect fill="#c8c8c8" x="1" y="17" width="26" height="12" rx="3"/></svg>
+      Libre
+    </div>
+    <div class="leyenda__item">
+      <svg class="leyenda__muestra" viewBox="0 0 28 30"><path fill="#b03030" d="M2,18 L2,9 Q2,1 14,1 Q26,1 26,9 L26,18 Z"/><rect fill="#d94040" x="1" y="17" width="26" height="12" rx="3"/></svg>
+      Ocupada
+    </div>
+    <div class="leyenda__item">
+      <svg class="leyenda__muestra" viewBox="0 0 28 30"><path fill="#1a7a40" d="M2,18 L2,9 Q2,1 14,1 Q26,1 26,9 L26,18 Z"/><rect fill="#22a050" x="1" y="17" width="26" height="12" rx="3"/></svg>
+      Seleccionada
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

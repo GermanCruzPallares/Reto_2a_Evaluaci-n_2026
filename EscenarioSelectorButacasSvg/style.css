@@ -1,0 +1,294 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.teatro {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px 22px 28px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.teatro__pantalla {
+  background: #ddd;
+  color: #444;
+  font-size: 0.65rem;
+  font-weight: bold;
+  letter-spacing: 0.25em;
+  padding: 6px 0;
+  width: 82%;
+  text-align: center;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+
+.teatro__sala {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.teatro__fila-numeros {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.teatro__espaciador-num {
+  flex-shrink: 0;
+}
+
+.teatro__celda-num {
+  font-size: 0.5rem;
+  color: #aaa;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.teatro__pasillo-num {
+  flex-shrink: 0;
+}
+
+.teatro__fila {
+  display: flex;
+  align-items: center;
+}
+
+.teatro__etiqueta-fila {
+  font-size: 0.58rem;
+  color: #aaa;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.teatro__bloque-asientos {
+  display: flex;
+  gap: 2px;
+}
+
+.teatro__pasillo {
+  flex-shrink: 0;
+}
+
+.asiento {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  display: block;
+  flex-shrink: 0;
+}
+
+.asiento--ocupado {
+  cursor: default;
+  pointer-events: none;
+}
+
+.asiento svg {
+  display: block;
+  overflow: visible;
+}
+
+.asiento:not(.asiento--ocupado):not(.asiento--seleccionado) .asiento__respaldo {
+  fill: #b0b0b0;
+}
+
+.asiento:not(.asiento--ocupado):not(.asiento--seleccionado) .asiento__cojin {
+  fill: #c8c8c8;
+}
+
+.asiento:not(.asiento--ocupado):not(.asiento--seleccionado):hover .asiento__respaldo {
+  fill: #909090;
+}
+
+.asiento:not(.asiento--ocupado):not(.asiento--seleccionado):hover .asiento__cojin {
+  fill: #aaa;
+}
+
+.asiento--ocupado .asiento__respaldo {
+  fill: #b03030;
+}
+
+.asiento--ocupado .asiento__cojin {
+  fill: #d94040;
+}
+
+.asiento--seleccionado .asiento__respaldo {
+  fill: #1a7a40 !important;
+}
+
+.asiento--seleccionado .asiento__cojin {
+  fill: #22a050 !important;
+}
+
+.asiento__respaldo,
+.asiento__cojin {
+  transition: fill 0.15s;
+}
+
+.teatro__panel-inferior {
+  width: 100%;
+  height: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.teatro__info {
+  font-size: 0.68rem;
+  color: #666;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+  height: 1rem;
+  line-height: 1rem;
+}
+
+.teatro__info b {
+  color: #22a050;
+}
+
+.teatro__info--exito {
+  color: #1a7a40;
+  font-weight: bold;
+  font-size: 0.75rem;
+}
+
+.teatro__boton-comprar {
+  background: #22a050;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 28px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 0.15s;
+  visibility: hidden;
+  height: 36px;
+}
+
+.teatro__boton-comprar--visible {
+  visibility: visible;
+}
+
+.teatro__boton-comprar:hover {
+  background: #1a7a40;
+}
+
+.leyenda {
+  display: flex;
+  gap: 18px;
+  font-size: 0.62rem;
+  color: #888;
+}
+
+.leyenda__item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.leyenda__muestra {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.leyenda__muestra svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pantalla-carga {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.pantalla-carga--activa {
+  opacity: 1;
+  pointer-events: all;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pantalla-carga__spinner {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 5px solid #e0e0e0;
+  border-top-color: #22a050;
+  animation: girar 0.8s linear infinite;
+}
+
+.pantalla-carga__texto {
+  font-size: 0.78rem;
+  color: #555;
+  letter-spacing: 0.05em;
+}
+
+@keyframes parpadeo-punto {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.pantalla-carga__punto {
+  display: inline-block;
+  animation: parpadeo-punto 1.2s infinite;
+}
+
+.pantalla-carga__punto:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.pantalla-carga__punto:nth-child(3) {
+  animation-delay: 0.4s;
+}
